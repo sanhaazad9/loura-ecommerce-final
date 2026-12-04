@@ -1,0 +1,404 @@
+:root  {
+  --loura-brown: #a58a5c;
+  --loura-brown-dark: #806047;
+  --loura-brown-muted: #b3916e;
+  --loura-sand: #f7f1e7;
+  --loura-surface: #fffdf8;
+  --loura-sand-deep: #efe6d9;
+  --loura-border: #e3d6c6;
+  --loura-placeholder: #b7a69a;
+}
+button:disabled  {
+  cursor: default !important;
+}
+.login-page,.register-page,.otp-page,.forgot-page,.forgot-otp-page,.reset-page,
+.admin-login-page,.admin-shell,.customer-account-page,.profile-page,.home  {
+  background-color: var(--loura-sand);
+}
+.home  {
+  --gold: var(--loura-brown);
+  --gold-dark: var(--loura-brown-dark);
+}
+.profile-page  {
+  --profile-gold: var(--loura-brown);
+}
+.admin-login-page,.admin-shell  {
+  --admin-gold: var(--loura-brown);
+}
+.login-button,.register-button,.otp-button,.forgot-otp-button,.forgot-button,
+.reset-button,.admin-primary-button,.customer-gold-button,.profile-form-footer button,
+.home .btn-gold  {
+  background-color: var(--loura-brown) !important;
+  border-color: var(--loura-brown) !important;
+}
+.login-button:hover,.register-button:hover,.otp-button:hover,.forgot-otp-button:hover,
+.forgot-button:hover,.reset-button:hover,.admin-primary-button:hover,
+.customer-gold-button:hover,.profile-form-footer button:hover,.home .btn-gold:hover  {
+  background-color: var(--loura-brown-dark) !important;
+  border-color: var(--loura-brown-dark) !important;
+}
+.login-container input:focus,.register-container input:focus,.forgot-container input:focus,
+.reset-container input:focus,.register-phone:focus-within,.otp-inputs input:focus,
+.forgot-otp-inputs input:focus,.customer-form-grid input:focus,
+.customer-password-input input:focus,.profile-fields-grid input:focus  {
+  border-color: var(--loura-brown) !important;
+}
+.login-logo,.register-logo,.forgot-logo,.otp-logo,.forgot-otp-logo,.reset-logo,
+.login-container h2,.register-container h2,.forgot-container h2,.otp-container h2,
+.forgot-otp-container h2,.reset-container h2,.customer-account-heading h1,
+.customer-account-content>h1  {
+  color: var(--loura-brown);
+}
+.login-error,.register-error,.forgot-otp-error,.otp-error,.reset-error,.forgot-error,
+.profile-error,.customer-error  {
+  color: #b4473d;
+}
+.register-success,.forgot-otp-message,.otp-message,.reset-success,
+.profile-success,.customer-success  {
+  color: #397657;
+}
+.register-subtitle,.forgot-subtitle,.forgot-back,.forgot-otp-subtitle,.forgot-otp-resend,
+.otp-subtitle,.otp-resend,.otp-back,.reset-subtitle,.login-subtitle  {
+  color: var(--loura-brown-muted);
+}
+.login-container form>input,.login-password input,.register-container form>input,
+.register-password input,.register-phone,.forgot-input-group input,.reset-password-field input,
+.otp-inputs input,.forgot-otp-inputs input,.customer-form-grid input,
+.customer-password-input input,.profile-fields-grid input  {
+  border-color: var(--loura-border);
+}
+.login-container input::placeholder,.register-container input::placeholder,
+.forgot-input-group input::placeholder,.reset-password-field input::placeholder,
+.register-phone .PhoneInputInput::placeholder  {
+  color: var(--loura-placeholder);
+}
+.profile-account-links a:hover,.profile-sidebar-card nav>a.selected,
+.admin-sidebar nav a.selected  {
+  color: var(--loura-brown);
+}
+.home  {
+  --text: var(--loura-brown-dark);
+  --muted: #8a6a50;
+}
+.profile-page  {
+  --profile-ink: var(--loura-brown-dark);
+  --profile-muted: #8a6a50;
+  color: var(--loura-brown-dark);
+}
+.profile-page .profile-site-header nav a,
+.profile-page .profile-title-row p,
+.profile-page .profile-summary-copy p,
+.profile-page .profile-card-heading p,
+.profile-page .profile-fields-grid>label,
+.profile-page .profile-fields-grid label>small,
+.profile-page .profile-settings-tile small,
+.profile-page .profile-security-card p,
+.profile-page .profile-form-footer>span,
+.profile-page .profile-footer,
+.profile-page .profile-footer a  {
+  color: #8a6a50;
+}
+.profile-page .profile-header-avatar  {
+  color: #fff;
+}
+.profile-page .profile-error  {
+  color: #b4473d;
+}
+.profile-page .profile-success  {
+  color: #397657;
+}
+.customer-account-page  {
+  color: var(--loura-brown-dark);
+}
+.customer-account-page :is(p,h1,h2,label,a,button,strong,small,dt,dd)  {
+  color: var(--loura-brown-dark);
+}
+.customer-account-page .customer-account-heading p,
+.customer-account-page .customer-account-lede,
+.customer-account-page .customer-address-card p,
+.customer-account-page .customer-address-empty p,
+.customer-account-page .customer-address-empty h2  {
+  color: #8a6a50;
+}
+.customer-account-page .customer-gold-button  {
+  color: #fff;
+}
+.customer-account-page .customer-error  {
+  color: #b4473d;
+}
+.customer-account-page .customer-success  {
+  color: #397657;
+}
+.customer-account-page .customer-account-logo  {
+  color: var(--loura-brown);
+}
+.admin-shell  {
+  color: var(--loura-brown-dark);
+}
+.admin-shell .admin-brand,
+.admin-shell .admin-topbar,
+.admin-shell .admin-sidebar nav a,
+.admin-shell .admin-sidebar-user,
+.admin-shell .admin-table-footer,
+.admin-shell .admin-customer-table th,
+.admin-shell .admin-customer-table td,
+.admin-shell .admin-customer-name,
+.admin-shell .admin-customer-modal h2,
+.admin-shell .admin-customer-modal dt,
+.admin-shell .admin-customer-modal dd  {
+  color: var(--loura-brown-dark);
+}
+.admin-shell .admin-sidebar-user small,
+.admin-shell .admin-empty,
+.admin-shell .admin-modal-caption  {
+  color: #8a6a50 !important;
+}
+.admin-shell .admin-avatar.dark  {
+  color: #fff;
+}
+.admin-shell .admin-status.active  {
+  color: #137e60;
+}
+.admin-shell .admin-status.blocked  {
+  color: #bd554d;
+}
+.admin-shell .admin-error  {
+  color: #b4473d;
+}
+.admin-login-page  {
+  color: var(--loura-brown-dark);
+}
+.admin-login-page .admin-wordmark,
+.admin-login-page .admin-login-card h1,
+.admin-login-page .admin-login-card label  {
+  color: var(--loura-brown-dark);
+}
+.admin-login-page .admin-login-subtitle,
+.admin-login-page .admin-kicker  {
+  color: #8a6a50;
+}
+.profile-page :is(h1,h2,h3,strong,label)  {
+  color: var(--loura-brown-dark);
+}
+.profile-page .profile-avatar  {
+  background-color: var(--loura-brown-muted);
+  color: #fff;
+}
+.profile-page .profile-header-avatar  {
+  color: #fff;
+}
+.login-container,.register-container,.otp-container,.forgot-container,
+.forgot-otp-container,.reset-container  {
+  color: var(--loura-brown-dark);
+}
+.login-container input,.register-container input,.forgot-input-group input,
+.reset-password-field input,.profile-fields-grid input,.customer-form-grid input,
+.customer-password-input input,.admin-searchbox input  {
+  color: var(--loura-brown-dark);
+}
+.admin-shell .admin-tabs button,
+.admin-shell .admin-row-actions button:not(.block):not(.unblock),
+.admin-shell .admin-customer-modal dd  {
+  color: var(--loura-brown-dark);
+}
+.admin-shell .admin-searchbox input::placeholder  {
+  color: #a07858;
+}
+input:not([type='checkbox']):not([type='radio']),textarea,select  {
+  color: var(--loura-brown) !important;
+  -webkit-text-fill-color: var(--loura-brown) !important;
+}
+input:not([type='checkbox']):not([type='radio'])::placeholder,
+textarea::placeholder  {
+  color: var(--loura-brown-muted) !important;
+  opacity: 1;
+}
+button  {
+  color: var(--loura-brown-dark);
+}
+.login-button,
+.register-button,
+.otp-button,
+.forgot-otp-button,
+.forgot-button,
+.reset-button,
+.admin-primary-button,
+.customer-account-page .customer-gold-button,
+.profile-form-footer button:not(.profile-cancel-button),
+.home .btn-gold  {
+  color: #fff !important;
+}
+.profile-form-footer .profile-cancel-button  {
+  color: var(--loura-brown-dark) !important;
+  background-color: #fff !important;
+  border-color: var(--loura-border) !important;
+}
+.profile-form-footer .profile-cancel-button:hover  {
+  background-color: #faf8f4 !important;
+}
+.customer-account-page .customer-delete-button  {
+  color: #a33f37 !important;
+}
+.admin-shell .admin-row-actions button.block  {
+  color: #a33f37;
+}
+.admin-shell .admin-row-actions button.unblock  {
+  color: #166b52;
+}
+.admin-shell .admin-sidebar nav a.disabled  {
+  color: #9a9388;
+  cursor: not-allowed;
+}
+
+/* Use one LOURA brown for primary actions across storefront and account pages. */
+:root {
+  --loura-brown: #a58a5c;
+  --loura-brown-dark: #806047;
+}
+
+.login-button,
+.register-button,
+.otp-button,
+.forgot-otp-button,
+.forgot-button,
+.reset-button,
+.admin-primary-button,
+.customer-account-page .customer-gold-button,
+.customer-account-page .customer-default-button,
+.profile-form-actions button:not(.profile-cancel-button),
+.home .btn-gold,
+.home-shop-button,
+.admin-catalog-primary,
+.shop-view-product,
+.shop-empty button,
+.wishlist-status button,
+.wishlist-empty button,
+.wishlist-view,
+.wishlist-add-cart,
+.checkout-button,
+.empty-cart button,
+.cart-status button,
+.add-cart-button,
+.buy-now-button,
+.product-details-bottom button,
+.product-details-status button,
+.shop-clear-filters,
+.shop-pagination button,
+.cart-items-heading button,
+.cart-quantity button,
+.quantity-control button {
+  background-color: var(--loura-brown) !important;
+  border-color: var(--loura-brown) !important;
+  color: #fff !important;
+}
+
+.login-button:hover:not(:disabled),
+.register-button:hover:not(:disabled),
+.otp-button:hover:not(:disabled),
+.forgot-otp-button:hover:not(:disabled),
+.forgot-button:hover:not(:disabled),
+.reset-button:hover:not(:disabled),
+.admin-primary-button:hover:not(:disabled),
+.customer-account-page .customer-gold-button:hover:not(:disabled),
+.customer-account-page .customer-default-button:hover:not(:disabled),
+.profile-form-actions button:not(.profile-cancel-button):hover:not(:disabled),
+.home .btn-gold:hover,
+.home-shop-button:hover:not(:disabled),
+.admin-catalog-primary:hover:not(:disabled),
+.shop-view-product:hover,
+.shop-empty button:hover,
+.wishlist-status button:hover,
+.wishlist-empty button:hover,
+.wishlist-view:hover,
+.wishlist-add-cart:hover:not(:disabled),
+.checkout-button:hover:not(:disabled),
+.empty-cart button:hover,
+.cart-status button:hover,
+.add-cart-button:hover:not(:disabled),
+.buy-now-button:hover:not(:disabled),
+.product-details-bottom button:hover,
+.product-details-status button:hover,
+.shop-clear-filters:hover,
+.shop-pagination button:hover:not(:disabled),
+.cart-items-heading button:hover,
+.cart-quantity button:hover:not(:disabled),
+.quantity-control button:hover:not(:disabled) {
+  background-color: var(--loura-brown-dark) !important;
+  border-color: var(--loura-brown-dark) !important;
+  color: #fff !important;
+}
+
+.home-logo,
+.details-logo,
+.details-account-button,
+.site-footer-logo,
+.customer-account-logo,
+.details-cart-button {
+  color: var(--loura-brown);
+}
+
+.home-nav .home-avatar {
+  background-color: var(--loura-brown-muted);
+}
+
+.home-logo {
+  color: var(--loura-brown-dark);
+}
+
+/* Keep the storefront and administration surfaces in the same warm palette. */
+body,
+.login-page,
+.register-page,
+.otp-page,
+.forgot-page,
+.forgot-otp-page,
+.reset-page,
+.email-verified-page,
+.admin-login-page,
+.admin-shell,
+.admin-catalog-page,
+.customer-account-page,
+.profile-page,
+.home,
+.home-page,
+.shop-page,
+.collections-page,
+.cart-page,
+.wishlist-page,
+.product-page,
+.product-details-page {
+  background-color: var(--loura-sand) !important;
+}
+
+/* Warm ivory surfaces complement the vintage page background. */
+.login-container,
+.register-container,
+.otp-container,
+.forgot-container,
+.forgot-otp-container,
+.reset-container,
+.shop-sidebar,
+.collection-card,
+.cart-items,
+.cart-summary,
+.wishlist-card,
+.profile-card,
+.admin-catalog-card {
+  background-color: var(--loura-surface);
+  border-color: var(--loura-border);
+}
+
+.shop-hero,
+.collections-hero,
+.cart-header,
+.wishlist-header {
+  background-color: var(--loura-sand-deep);
+}
+
+.home-category-link {
+  color: var(--loura-brown) !important;
+}
+
+.home-category-link:hover {
+  color: var(--loura-brown-dark) !important;
+}

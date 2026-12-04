@@ -1,0 +1,390 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
+/* ================================
+   NAVBAR BASE
+================================ */
+
+.home-nav,
+.home-nav *,
+.home-nav *::before,
+.home-nav *::after {
+  box-sizing: border-box;
+}
+
+.home-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  min-height: 100px;
+  padding: 0 4.4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fbf9f5;
+  border-bottom: 1px solid #e9e2d8;
+}
+
+/* ================================
+   LOGO
+================================ */
+
+.home-logo {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  color: #603818;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 5.5px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.home-logo-initial,
+.home-logo-wordmark {
+  color: transparent;
+  background: linear-gradient(
+    112deg,
+    #76532f 0%,
+    #b99455 22%,
+    #f0dfb5 38%,
+    #9b713d 53%,
+    #ead39f 70%,
+    #76532f 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: loura-logo-shine 7s ease-in-out infinite;
+}
+
+.home-logo-initial,
+.home-logo-wordmark {
+  font-weight: 500;
+}
+
+@keyframes loura-logo-shine {
+  0%,
+  18% {
+    background-position: 100% 50%;
+  }
+
+  72%,
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.home-logo::after {
+  content: 'EVERYDAY  ELEGANCE';
+  position: absolute;
+  left: 2px;
+  bottom: -1px;
+  color: #967956;
+  font-family: Inter, sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 2.1px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.home-logo:hover {
+  color: #806047;
+}
+
+.home-logo:hover::after {
+  color: #806047;
+}
+
+/* ================================
+   NAVIGATION LINKS
+================================ */
+
+.home-nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3.2vw, 54px);
+}
+
+.home-nav-links a {
+  color: #75451f;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  letter-spacing: 1.1px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-nav-links a:hover,
+.home-nav-links a.active {
+  color: #a47750;
+}
+
+/* ================================
+   SEARCH BAR
+================================ */
+
+.home-nav-search {
+  width: clamp(170px, 18vw, 250px);
+  height: 40px;
+  margin-left: auto;
+  margin-right: 24px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5d8cc;
+  border-radius: 22px;
+  background: #fffdfa;
+}
+
+.home-nav-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0 0 15px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #704321;
+  font: 13px Inter, sans-serif;
+}
+
+.home-nav-search input::placeholder {
+  color: #a07858;
+}
+
+.home-nav-search button {
+  width: 42px;
+  height: 100%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #75451f;
+  cursor: pointer;
+}
+
+.home-nav-search button:hover {
+  color: #a47750;
+}
+
+/* ================================
+   NAVBAR ICONS
+================================ */
+
+.home-nav-icons {
+  min-width: 145px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+}
+
+.home-nav-icons > a:not(.home-avatar) {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #75451f;
+  text-decoration: none;
+}
+
+.home-nav-icons svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-nav-icons > a:hover {
+  color: #a47750;
+}
+
+/* ================================
+   CART & WISHLIST BADGES
+================================ */
+
+.home-nav-icons .nav-count-link {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #75451f;
+  text-decoration: none;
+}
+
+.nav-count-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fbf9f5;
+  border-radius: 50%;
+  background: #a47750;
+  color: #ffffff;
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ================================
+   PROFILE AVATAR
+================================ */
+
+.home-nav .home-avatar {
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #a07858;
+  color: #ffffff;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.home-nav .home-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-nav .home-avatar.guest {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 2px;
+  background: transparent;
+  color: #a07858;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+.home-nav .home-avatar.guest:hover {
+  color: #75451f;
+}
+
+/* ================================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 1050px) {
+  .home-nav {
+    padding: 0 3.5%;
+  }
+
+  .home-nav-links {
+    position: static;
+    transform: none;
+    margin-left: auto;
+    gap: clamp(8px, 1.25vw, 14px);
+  }
+
+  .home-nav-links a {
+    font-size: clamp(11px, 1.2vw, 13px);
+    letter-spacing: 0.4px;
+  }
+
+  .home-nav-search {
+    width: clamp(120px, 16vw, 170px);
+    margin: 0 14px 0 18px;
+  }
+
+  .home-nav-icons {
+    gap: 19px;
+  }
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 760px) {
+  .home-nav {
+    min-height: 78px;
+    padding: 14px 5%;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .home-logo {
+    font-size: 25px;
+    letter-spacing: 4.3px;
+  }
+
+  .home-nav-links {
+    position: static;
+    order: 3;
+    transform: none;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 26px;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+  }
+
+  .home-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-nav-links a {
+    font-size: 12px;
+  }
+
+  .home-nav-search {
+    order: 2;
+    width: 100%;
+    height: 38px;
+    margin: 0;
+  }
+
+  .home-nav-icons {
+    order: 1;
+    min-width: 0;
+    gap: 17px;
+  }
+
+  .home-nav-icons svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .home-nav .home-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+}
