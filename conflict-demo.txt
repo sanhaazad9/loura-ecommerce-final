@@ -1,1 +1,1 @@
-HEllo from master branch
+Hello from Loura - Merge conflict resolved!
