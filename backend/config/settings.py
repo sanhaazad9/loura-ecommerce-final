@@ -8,17 +8,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables
 load_dotenv(BASE_DIR / ".env")
 
-
 # SECURITY
-SECRET_KEY = "_13cja2_i)g_m(-vowt7rq)^3ir1p4)j^_#65wvhvw(*o8&9ro"
+SECRET_KEY = os.getenv("SECRET_KEY")
 
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    "risk-request-veneering.ngrok-free.dev",
-]
+ALLOWED_HOSTS = os.getenv(
+    "ALLOWED_HOSTS",
+    "127.0.0.1,localhost"
+).split(",")
+
+
 CORS_ALLOW_HEADERS = (
     *default_headers,
     "idempotency-key",
