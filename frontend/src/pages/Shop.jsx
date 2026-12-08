@@ -6,7 +6,7 @@ import { Heart, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-reac
 import Navbar from './components/Navbar'
 import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
-import './shop.css'
+import './Shop.css'
 
 const API = '/api'
 const IMAGE_BASE = ''
