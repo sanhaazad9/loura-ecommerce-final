@@ -27,7 +27,7 @@ function Login() {
     const controller = new AbortController()
     let active = true
 
-    fetch('http://127.0.0.1:8000/api/accounts/profile/', {
+    fetch('/api/accounts/profile/', {
       headers: { Authorization: `Bearer ${token}` },
       signal: controller.signal,
     })
@@ -53,7 +53,7 @@ function Login() {
     setError('')
     setLoading(true)
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/accounts/google-login/', {
+      const response = await fetch('/api/accounts/google-login/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ credential }),
@@ -128,7 +128,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/accounts/login/',
+        '/api/accounts/login/',
         {
           method: 'POST',
           headers: {

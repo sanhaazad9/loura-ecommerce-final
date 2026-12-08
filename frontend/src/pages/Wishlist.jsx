@@ -6,7 +6,7 @@ import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
 import './Wishlist.css'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 
 function Wishlist() {
   const navigate = useNavigate()
@@ -139,7 +139,7 @@ function Wishlist() {
 
     return image.startsWith('http')
       ? image
-      : `http://127.0.0.1:8000${image}`
+      : `${image}`
   }
 
   const formatPrice = (price) =>

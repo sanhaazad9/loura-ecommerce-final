@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { Search, Heart, ShoppingBag } from 'lucide-react'
 import './Navbar.css'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 
 function Navbar({ isLoggedIn, profileImage, initial }) {
   const navigate = useNavigate()

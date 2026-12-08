@@ -15,7 +15,7 @@ export default function ChangePassword() {
   async function submit(event) {
     event.preventDefault(); setError(''); setSuccess(''); setLoading(true)
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/accounts/change-password/', {
+      const response = await fetch('/api/accounts/change-password/', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` }, body: JSON.stringify(values),
       })
       const data = await response.json()

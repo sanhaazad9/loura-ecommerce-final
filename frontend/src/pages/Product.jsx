@@ -12,7 +12,7 @@ import useProfile from '../hooks/useProfile'
 import Navbar from './components/Navbar.jsx'
 import './Product.css'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 const MAX_CART_QUANTITY = 10
 const PLACEHOLDER_IMAGE = '/images/ring-placeholder.jpg'
 
@@ -422,7 +422,7 @@ function Product() {
       return image
     }
 
-    return `http://127.0.0.1:8000${image}`
+    return `${image}`
   }
 
   // PRODUCT IMAGES

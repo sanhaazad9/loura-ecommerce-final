@@ -15,7 +15,7 @@ import useProfile from '../hooks/useProfile'
 
 import './CustomerAccount.css'
 
-const API = 'http://127.0.0.1:8000/api/accounts'
+const API = '/api/accounts'
 
 const empty = {
   full_name: '',

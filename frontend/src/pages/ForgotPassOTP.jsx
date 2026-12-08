@@ -16,7 +16,7 @@ function ForgotPassOTP() {
 
   const email = location.state?.email || ''
 
-  const API_URL = 'http://127.0.0.1:8000/api/accounts'
+  const API_URL = '/api/accounts'
 
   // Countdown Timer
   useEffect(() => {

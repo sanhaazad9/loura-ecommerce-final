@@ -1,4 +1,4 @@
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 
 function errorMessage(data, fallback) {
   if (typeof data === 'string') return data
@@ -49,5 +49,5 @@ if (response.status === 401 || response.status === 403) {
 export function imageUrl(image) {
   if (!image) return ''
   const value = typeof image === 'string' ? image : image.image || image.url || ''
-  return value.startsWith('http') ? value : `http://127.0.0.1:8000${value.startsWith('/') ? '' : '/'}${value}`
+  return value.startsWith('http') ? value : `${value.startsWith('/') ? '' : '/'}${value}`
 }

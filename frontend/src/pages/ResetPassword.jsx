@@ -39,7 +39,7 @@ function ResetPassword() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/accounts/reset-password/',
+        '/api/accounts/reset-password/',
         {
           method: 'POST',
           headers: {

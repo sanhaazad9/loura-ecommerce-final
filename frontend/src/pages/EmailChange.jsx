@@ -16,7 +16,7 @@ export default function EmailChange() {
   async function requestCode(event) {
     event.preventDefault(); setError(''); setMessage(''); setLoading(true)
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/accounts/request-email-change/', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ email }) })
+      const response = await fetch('/api/accounts/request-email-change/', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ email }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || data.email?.[0] || 'Unable to send a verification code.')
       setSent(true); setMessage(data.message)
@@ -26,7 +26,7 @@ export default function EmailChange() {
   async function verify(event) {
     event.preventDefault(); setError(''); setMessage(''); setLoading(true)
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/accounts/verify-email-change/', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ email, otp }) })
+      const response = await fetch('/api/accounts/verify-email-change/', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ email, otp }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || data.otp?.[0] || 'Unable to verify the code.')
       setMessage(data.message); setTimeout(() => navigate('/profile'), 1000)

@@ -5,7 +5,7 @@ import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
 import './Contact.css'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 
 export default function Contact() {
   const token = localStorage.getItem('token')

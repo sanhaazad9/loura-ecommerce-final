@@ -8,8 +8,8 @@ import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
 import './shop.css'
 
-const API = 'http://127.0.0.1:8000/api'
-const IMAGE_BASE = 'http://127.0.0.1:8000'
+const API = '/api'
+const IMAGE_BASE = ''
 
 function Shop({ variant = 'shop' }) {
   const navigate = useNavigate()

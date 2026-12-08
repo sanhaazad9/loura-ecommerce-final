@@ -82,7 +82,7 @@ export default function AccountSection() {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
         }
-        let nextUrl = 'http://127.0.0.1:8000/api/orders/my-orders/'
+        let nextUrl = '/api/orders/my-orders/'
         const allOrders = []
 
         while (nextUrl) {
@@ -96,8 +96,8 @@ export default function AccountSection() {
 
         setOrders(allOrders)
         const [returnsResponse, refundsResponse] = await Promise.all([
-          fetch('http://127.0.0.1:8000/api/orders/my-return-requests/', { headers }),
-          fetch('http://127.0.0.1:8000/api/orders/my-refunds/', { headers }),
+          fetch('/api/orders/my-return-requests/', { headers }),
+          fetch('/api/orders/my-refunds/', { headers }),
         ])
         const [returnsData, refundsData] = await Promise.all([
           returnsResponse.ok ? returnsResponse.json() : Promise.resolve([]),
@@ -122,7 +122,7 @@ export default function AccountSection() {
       setCouponsLoading(true)
       setCouponsError('')
       try {
-        const response = await fetch('http://127.0.0.1:8000/api/coupons/available/', {
+        const response = await fetch('/api/coupons/available/', {
           headers: { Authorization: `Bearer ${token}` },
         })
         const data = await response.json().catch(() => ({}))
@@ -143,7 +143,7 @@ export default function AccountSection() {
       setLoading(true)
       setError('')
       try {
-        const response = await fetch('http://127.0.0.1:8000/api/orders/my-wallet/', {
+        const response = await fetch('/api/orders/my-wallet/', {
           headers: { Authorization: `Bearer ${token}` },
         })
         const data = await response.json().catch(() => ({}))
@@ -188,7 +188,7 @@ export default function AccountSection() {
   const getOrderImage = (image) => {
     if (!image) return ''
     if (/^(https?:)?\/\//i.test(image)) return image
-    return `http://127.0.0.1:8000/${image.replace(/^\//, '')}`
+    return `/${image.replace(/^\//, '')}`
   }
 
   const getStatusClass = (status) =>
@@ -235,7 +235,7 @@ export default function AccountSection() {
     })
 
     const response = await fetch(
-      `http://127.0.0.1:8000/api/orders/${action === 'cancel' ? 'cancel-order' : 'return-order'}/${order.id}/`,
+      `/api/orders/${action === 'cancel' ? 'cancel-order' : 'return-order'}/${order.id}/`,
       {
         method: 'POST',
         headers: {

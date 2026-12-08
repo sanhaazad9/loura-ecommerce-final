@@ -68,7 +68,7 @@ function Otp() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/accounts/verify-registration-otp/',
+        '/api/accounts/verify-registration-otp/',
         {
           method: 'POST',
           headers: {
@@ -115,7 +115,7 @@ function Otp() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/accounts/resend-otp/',
+        '/api/accounts/resend-otp/',
         {
           method: 'POST',
           headers: {

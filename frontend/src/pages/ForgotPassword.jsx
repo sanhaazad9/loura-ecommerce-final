@@ -27,7 +27,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/accounts/forgot-password/',
+        '/api/accounts/forgot-password/',
         {
           method: 'POST',
           headers: {

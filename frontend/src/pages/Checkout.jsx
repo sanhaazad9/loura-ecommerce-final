@@ -14,7 +14,7 @@ import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
 import './Checkout.css'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 
 const emptyAddress = {
   full_name: '',
@@ -195,7 +195,7 @@ function Checkout() {
       return image
     }
 
-    return `http://127.0.0.1:8000${
+    return `${
       image.startsWith('/') ? image : `/${image}`
     }`
   }

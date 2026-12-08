@@ -12,7 +12,7 @@ import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
 import './Cart.css'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = '/api'
 const MAX_CART_QUANTITY = 10
 
 function Cart() {
@@ -182,7 +182,7 @@ function Cart() {
 
     return image.startsWith('http')
       ? image
-      : `http://127.0.0.1:8000${image}`
+      : `${image}`
   }
 
   const subtotal = items.reduce((total, item) => {
