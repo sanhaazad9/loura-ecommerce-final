@@ -114,18 +114,20 @@ function Shop({ variant = 'shop' }) {
   }
 
   // Fetch categories
-  useEffect(() => {
-    fetch(`${API}/public/categories/`)
-      .then(response =>
-        response.ok
-          ? response.json()
-          : Promise.reject(new Error('Failed to fetch categories'))
+useEffect(() => {
+  fetch(`${API}/public/categories/`)
+    .then(response =>
+      response.ok
+        ? response.json()
+        : Promise.reject(new Error('Failed to fetch categories'))
+    )
+    .then(data => {
+      setCategories(
+        Array.isArray(data) ? data : data.results || []
       )
-      .then(data =>
-        setCategories(Array.isArray(data) ? data : data.results || [])
-      )
-      .catch(error => console.error('Category fetch error:', error))
-  }, [])
+    })
+    .catch(error => console.error('Category fetch error:', error))
+}, [])
 
   // Fetch wishlist
   useEffect(() => {

@@ -1,0 +1,678 @@
+[
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "name": "Gold Rings",
+    "description": "Premium gold rings",
+    "is_deleted": true,
+    "created_at": "2026-11-16T03:45:06.187Z",
+    "updated_at": "2026-11-16T03:48:43.499Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "name": "Gold Rings",
+    "description": "Premium gold rings",
+    "is_deleted": true,
+    "created_at": "2026-11-16T04:07:22.146Z",
+    "updated_at": "2026-11-16T04:27:14.506Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 3,
+  "fields": {
+    "name": "Rings",
+    "description": "Premium quality anti-tarnish rings",
+    "is_deleted": true,
+    "created_at": "2026-11-18T10:00:27.059Z",
+    "updated_at": "2026-11-18T15:40:10.310Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 4,
+  "fields": {
+    "name": "Women",
+    "description": "",
+    "is_deleted": false,
+    "created_at": "2026-11-19T09:25:37.497Z",
+    "updated_at": "2026-11-19T09:25:37.497Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 5,
+  "fields": {
+    "name": "Men",
+    "description": "",
+    "is_deleted": false,
+    "created_at": "2026-11-19T09:25:37.499Z",
+    "updated_at": "2026-11-19T09:25:37.499Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 6,
+  "fields": {
+    "name": "Minimal",
+    "description": "",
+    "is_deleted": true,
+    "created_at": "2026-11-19T09:25:37.500Z",
+    "updated_at": "2026-11-19T09:25:37.500Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 7,
+  "fields": {
+    "name": "Couple",
+    "description": "",
+    "is_deleted": false,
+    "created_at": "2026-11-19T09:25:37.500Z",
+    "updated_at": "2026-11-19T09:25:37.500Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 8,
+  "fields": {
+    "name": "minmal",
+    "description": "",
+    "is_deleted": true,
+    "created_at": "2026-11-20T11:46:16.223Z",
+    "updated_at": "2026-11-23T04:53:52.052Z"
+  }
+},
+{
+  "model": "products.collection",
+  "pk": 1,
+  "fields": {
+    "name": "Premium",
+    "description": "Latest anti-tarnish ring collections",
+    "is_active": true,
+    "is_deleted": false,
+    "created_at": "2026-11-18T15:18:25.817Z",
+    "updated_at": "2026-11-20T10:38:29.184Z"
+  }
+},
+{
+  "model": "products.collection",
+  "pk": 2,
+  "fields": {
+    "name": "Occasion Wear",
+    "description": "Most popular anti-tarnish rings",
+    "is_active": true,
+    "is_deleted": false,
+    "created_at": "2026-11-18T15:20:32.880Z",
+    "updated_at": "2026-11-20T04:13:05.007Z"
+  }
+},
+{
+  "model": "products.collection",
+  "pk": 3,
+  "fields": {
+    "name": "Trending",
+    "description": "Trending anti-tarnish rings",
+    "is_active": true,
+    "is_deleted": false,
+    "created_at": "2026-11-18T15:21:38.996Z",
+    "updated_at": "2026-11-18T15:21:38.997Z"
+  }
+},
+{
+  "model": "products.collection",
+  "pk": 4,
+  "fields": {
+    "name": "best sellers",
+    "description": "",
+    "is_active": false,
+    "is_deleted": true,
+    "created_at": "2026-11-20T11:48:34.441Z",
+    "updated_at": "2026-11-23T04:57:57.658Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "category": 4,
+    "name": "Elara Ring",
+    "description": "A delicate and elegant anti-tarnish ring designed to add a subtle charm to your everyday look. Its timeless style makes it perfect for daily wear or special occasions.",
+    "highlights": "Anti-tarnish finish, Elegant design, Lightweight feel, Everyday wear",
+    "price": "299.00",
+    "discount_percentage": 0,
+    "stock": 13,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T04:20:52.060Z",
+    "updated_at": "2026-11-20T04:39:04.985Z",
+    "collections": [
+      1
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "category": 4,
+    "name": "Lumi Ring",
+    "description": "A chic anti-tarnish ring with a delicate, stylish look. Designed to complement your everyday outfits, it brings effortless elegance to your jewellery collection.",
+    "highlights": "Anti-tarnish finish, Chic design, Lightweight, Versatile styling",
+    "price": "249.00",
+    "discount_percentage": 0,
+    "stock": 10,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:01:42.198Z",
+    "updated_at": "2026-12-03T08:58:11.987Z",
+    "collections": [
+      3
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "category": 4,
+    "name": "Amora Ring",
+    "description": "A beautifully styled anti-tarnish ring that adds a graceful touch to your look. Its elegant design makes it a lovely choice for everyday styling and special moments.",
+    "highlights": "Anti-tarnish finish, Elegant style, Easy to pair, Everyday accessory",
+    "price": "399.00",
+    "discount_percentage": 0,
+    "stock": 6,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:10:53.906Z",
+    "updated_at": "2026-11-30T08:29:43.492Z",
+    "collections": [
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "category": 4,
+    "name": "Serena Ring",
+    "description": "A timeless anti-tarnish ring with a graceful and refined design. Its subtle elegance makes it a beautiful addition to everyday looks and special occasions alike.",
+    "highlights": "Anti-tarnish finish, Timeless design, Elegant styling, Versatile wear",
+    "price": "348.00",
+    "discount_percentage": 0,
+    "stock": 10,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:15:52.403Z",
+    "updated_at": "2026-12-03T08:58:23.106Z",
+    "collections": [
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "category": 5,
+    "name": "Atlas Ring",
+    "description": "A sleek anti-tarnish ring designed with a bold yet minimal aesthetic. Its clean, timeless style makes it a versatile accessory for everyday wear.",
+    "highlights": "Anti-tarnish finish, Minimal design, Durable style, Everyday wear",
+    "price": "399.00",
+    "discount_percentage": 0,
+    "stock": 10,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:31:41.364Z",
+    "updated_at": "2026-11-20T05:31:53.519Z",
+    "collections": [
+      1
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 6,
+  "fields": {
+    "category": 5,
+    "name": "Noir Ring",
+    "description": "A modern anti-tarnish ring featuring a refined, minimal design. Created for those who appreciate understated style, it adds a subtle statement to everyday looks.",
+    "highlights": "Anti-tarnish finish, Modern design, Minimal aesthetic, Everyday styling",
+    "price": "429.00",
+    "discount_percentage": 0,
+    "stock": 4,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:37:26.618Z",
+    "updated_at": "2026-11-20T05:37:26.618Z",
+    "collections": [
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 7,
+  "fields": {
+    "category": 5,
+    "name": "Rowan Ring",
+    "description": "A sophisticated anti-tarnish ring with a clean and contemporary look. Its understated design brings a touch of elegance to everyday styling while maintaining a timeless appeal.",
+    "highlights": "Anti-tarnish finish, Contemporary design, Timeless style, Everyday wear",
+    "price": "299.00",
+    "discount_percentage": 0,
+    "stock": 9,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:40:25.289Z",
+    "updated_at": "2026-11-20T05:40:25.289Z",
+    "collections": [
+      3
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 8,
+  "fields": {
+    "category": 7,
+    "name": "Soul Ring Set",
+    "description": "A matching anti-tarnish ring set designed to celebrate a special connection. With its timeless and elegant style, this pair makes a beautiful choice for couples who love simple, meaningful accessories.",
+    "highlights": "Anti-tarnish finish, Matching pair, Minimal design, Perfect for couples",
+    "price": "599.00",
+    "discount_percentage": 0,
+    "stock": 2,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:50:31.614Z",
+    "updated_at": "2026-11-20T05:54:02.571Z",
+    "collections": [
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 9,
+  "fields": {
+    "category": 7,
+    "name": "Evermore Ring Set",
+    "description": "A beautifully coordinated anti-tarnish ring set with a timeless and understated design. Created for couples who love subtle elegance, these matching rings are perfect for everyday wear and meaningful moments.",
+    "highlights": "Anti-tarnish finish, Matching rings, Timeless design, Comfortable everyday wear",
+    "price": "699.00",
+    "discount_percentage": 0,
+    "stock": 6,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:53:47.771Z",
+    "updated_at": "2026-12-03T05:52:04.652Z",
+    "collections": [
+      3
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 10,
+  "fields": {
+    "category": 7,
+    "name": "Eternal Bond Ring Set",
+    "description": "A sophisticated matching ring set designed to celebrate togetherness. Featuring a sleek and elegant finish, these coordinated rings bring timeless charm to everyday style and special occasions.",
+    "highlights": "Matching couple rings, Premium polished finish, Minimalist design, Comfortable everyday wear",
+    "price": "799.00",
+    "discount_percentage": 0,
+    "stock": 4,
+    "is_published": true,
+    "is_deleted": false,
+    "created_at": "2026-11-20T05:57:17.270Z",
+    "updated_at": "2026-11-20T05:57:26.510Z",
+    "collections": [
+      1
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 11,
+  "fields": {
+    "category": 8,
+    "name": "serena Ring",
+    "description": "beutiful rng",
+    "highlights": "anti tarnish",
+    "price": "199.00",
+    "discount_percentage": 0,
+    "stock": 9,
+    "is_published": true,
+    "is_deleted": true,
+    "created_at": "2026-11-20T11:50:08.842Z",
+    "updated_at": "2026-11-20T11:51:17.309Z",
+    "collections": [
+      1
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 12,
+  "fields": {
+    "category": 4,
+    "name": "rose",
+    "description": "beautiful rose ring",
+    "highlights": "anti tarnish",
+    "price": "129.00",
+    "discount_percentage": 0,
+    "stock": 3,
+    "is_published": true,
+    "is_deleted": true,
+    "created_at": "2026-11-23T04:59:05.542Z",
+    "updated_at": "2026-11-23T04:59:40.925Z",
+    "collections": [
+      1
+    ]
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "image": "products/Gemini_Generated_Image_z8bqxcz8bqxcz8bq_1.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T04:20:52.200Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "image": "products/Gemini_Generated_Image_z8bqxcz8bqxcz8bq.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T04:32:37.147Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 3,
+  "fields": {
+    "product": 1,
+    "image": "products/Gemini_Generated_Image_z8bqxcz8bqxcz8bq_3.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T04:32:37.155Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 4,
+  "fields": {
+    "product": 2,
+    "image": "products/Gemini_Generated_Image_r4b1wqr4b1wqr4b1-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:01:42.279Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 5,
+  "fields": {
+    "product": 2,
+    "image": "products/Gemini_Generated_Image_r4b1wqr4b1wqr4b1-cropped_wHrxIsD.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:01:42.285Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 6,
+  "fields": {
+    "product": 2,
+    "image": "products/Gemini_Generated_Image_r4b1wqr4b1wqr4b1-cropped_TLBXiFp.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:01:42.289Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 7,
+  "fields": {
+    "product": 3,
+    "image": "products/Delicate_Gold_Bow_Ring_Close-Up.png",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:10:54.014Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 8,
+  "fields": {
+    "product": 3,
+    "image": "products/Elegant_Gold_Bow_Ring_Triptych-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:10:54.021Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 9,
+  "fields": {
+    "product": 3,
+    "image": "products/Elegant_Gold_Bow_Ring_Triptych-cropped_O1Fu2aA.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:10:54.025Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 10,
+  "fields": {
+    "product": 4,
+    "image": "products/Gemini_Generated_Image_w6ekw4w6ekw4w6ek-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:15:52.501Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 11,
+  "fields": {
+    "product": 4,
+    "image": "products/Gemini_Generated_Image_w6ekw4w6ekw4w6ek-cropped_CeqtUKw.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:15:52.507Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 12,
+  "fields": {
+    "product": 4,
+    "image": "products/Gemini_Generated_Image_w6ekw4w6ekw4w6ek-cropped_Nm7QsoG.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:15:52.511Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 13,
+  "fields": {
+    "product": 5,
+    "image": "products/WhatsApp_Image_2026-11-20_at_10.55.42_AM-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:31:41.458Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 14,
+  "fields": {
+    "product": 5,
+    "image": "products/WhatsApp_Image_2026-11-20_at_10.55.41_AM-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:31:41.467Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 15,
+  "fields": {
+    "product": 5,
+    "image": "products/men-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:31:41.472Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 16,
+  "fields": {
+    "product": 6,
+    "image": "products/an_men-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:37:26.696Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 17,
+  "fields": {
+    "product": 6,
+    "image": "products/anti-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:37:26.701Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 18,
+  "fields": {
+    "product": 6,
+    "image": "products/mens-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:37:26.705Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 19,
+  "fields": {
+    "product": 7,
+    "image": "products/1-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:40:25.381Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 20,
+  "fields": {
+    "product": 7,
+    "image": "products/2-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:40:25.387Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 21,
+  "fields": {
+    "product": 7,
+    "image": "products/3-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:40:25.390Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 22,
+  "fields": {
+    "product": 8,
+    "image": "products/a-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:50:31.686Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 23,
+  "fields": {
+    "product": 8,
+    "image": "products/b-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:50:31.692Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 24,
+  "fields": {
+    "product": 8,
+    "image": "products/c-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:50:31.696Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 25,
+  "fields": {
+    "product": 9,
+    "image": "products/e-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:53:47.871Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 26,
+  "fields": {
+    "product": 9,
+    "image": "products/d-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:53:47.875Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 27,
+  "fields": {
+    "product": 9,
+    "image": "products/f-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:53:47.879Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 28,
+  "fields": {
+    "product": 10,
+    "image": "products/g-cropped.jpg",
+    "is_primary": true,
+    "created_at": "2026-11-20T05:57:17.349Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 29,
+  "fields": {
+    "product": 10,
+    "image": "products/h-cropped.jpg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:57:17.353Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 30,
+  "fields": {
+    "product": 10,
+    "image": "products/i.jpeg",
+    "is_primary": false,
+    "created_at": "2026-11-20T05:57:17.356Z"
+  }
+}
+]
