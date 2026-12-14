@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 
 import AdminShell from './AdminShell'
+import AdminConfirmDialog from './AdminConfirmDialog'
 import { adminApi, imageUrl } from './adminApi'
 import './AdminOrders.css'
 
@@ -106,6 +107,9 @@ export default function AdminOrders() {
   const [selectedOrder, setSelectedOrder] = useState(null)
   const [updating, setUpdating] = useState(false)
 
+  // Stores the order awaiting delivery confirmation.
+  const [pendingDeliveryOrder, setPendingDeliveryOrder] = useState(null)
+
   // Normalize payment details before checking delivery eligibility.
   const paymentStatus = String(selectedOrder?.payment_status || '')
     .toLowerCase()
@@ -168,8 +172,9 @@ export default function AdminOrders() {
     fetchOrders(1)
   }
 
+  // Updates the delivery status through the backend.
   async function updateStatus(order, newStatus) {
-    if (newStatus === order.order_status) return
+    if (newStatus === order.order_status) return false
 
     setUpdating(true)
     setError('')
@@ -190,10 +195,27 @@ export default function AdminOrders() {
           order_status: newStatus,
         })
       }
+
+      return true
     } catch (err) {
       setError(err.message || 'Unable to update delivery status.')
+      return false
     } finally {
       setUpdating(false)
+    }
+  }
+
+  // Runs only after the admin confirms delivery.
+  async function confirmDelivery() {
+    if (!pendingDeliveryOrder || updating) return
+
+    const success = await updateStatus(
+      pendingDeliveryOrder,
+      'delivered'
+    )
+
+    if (success) {
+      setPendingDeliveryOrder(null)
     }
   }
 
@@ -575,8 +597,11 @@ export default function AdminOrders() {
                   }
                   disabled={updating}
                   onChange={(event) => {
-                    if (event.target.value === 'delivered') {
-                      updateStatus(selectedOrder, 'delivered')
+                    if (
+                      event.target.value === 'delivered' &&
+                      canMarkDelivered
+                    ) {
+                      setPendingDeliveryOrder(selectedOrder)
                     }
                   }}
                 >
@@ -804,6 +829,19 @@ export default function AdminOrders() {
 
           </div>
         </div>
+      )}
+
+      {/* DELIVERY CONFIRMATION */}
+      {pendingDeliveryOrder && (
+        <AdminConfirmDialog
+          title="Confirm delivery?"
+          message={`Are you sure you want to mark order #${String(
+            pendingDeliveryOrder.id
+          ).padStart(5, '0')} as delivered? This action will update the order status.`}
+          confirmLabel="Confirm Delivery"
+          onCancel={() => setPendingDeliveryOrder(null)}
+          onConfirm={confirmDelivery}
+        />
       )}
 
     </AdminShell>
