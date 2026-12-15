@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Clock3, Pencil, Plus, Search, Tag, Trash2, X } from 'lucide-react'
 import AdminShell from './AdminShell'
+import AdminConfirmDialog from './AdminConfirmDialog'
 import { adminApi, imageUrl } from './adminApi'
 import './AdminPromotions.css'
 
@@ -142,7 +143,7 @@ export default function AdminOffers() {
         </div>
         <footer><button type="button" className="promo-secondary" onClick={() => setShowForm(false)}>Cancel</button><button type="submit" className="promo-primary" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save changes' : 'Create offer'}</button></footer>
       </form></div>}
-      {deleting && <div className="promo-overlay" onClick={() => setDeleting(null)}><section className="promo-confirm" onClick={event => event.stopPropagation()}><h2>Delete {deleting.name}?</h2><p>This offer will be removed from the selected product or category.</p><footer><button className="promo-secondary" type="button" onClick={() => setDeleting(null)}>Keep offer</button><button className="promo-danger" type="button" onClick={deleteOffer}>Delete offer</button></footer></section></div>}
+      {deleting && <AdminConfirmDialog title={`Delete ${deleting.name}?`} message="This offer will be removed from the selected product, category, or collection." cancelLabel="Keep offer" confirmLabel="Delete offer" onCancel={() => setDeleting(null)} onConfirm={deleteOffer} />}
     </main>
   </AdminShell>
 }

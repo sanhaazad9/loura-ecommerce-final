@@ -10,6 +10,7 @@ import {
 import Navbar from './components/Navbar'
 import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
+import ConfirmDialog from '../components/ConfirmDialog'
 import './Cart.css'
 
 const API = '/api'
@@ -24,6 +25,7 @@ function Cart() {
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
   const [actionLoading, setActionLoading] = useState(false)
+  const [confirmAction, setConfirmAction] = useState(null)
 
   const headers = {
     'Content-Type': 'application/json',
@@ -287,7 +289,7 @@ function Cart() {
               <h3>YOUR ITEMS</h3>
 
               <button
-                onClick={clearCart}
+                onClick={() => setConfirmAction({ type: 'clear' })}
                 disabled={actionLoading}
               >
                 Clear Cart
@@ -369,7 +371,7 @@ function Cart() {
 
                     <button
                       className="cart-remove"
-                      onClick={() => removeItem(item.id)}
+                      onClick={() => setConfirmAction({ type: 'remove', itemId: item.id, name: product.name })}
                       disabled={actionLoading}
                       aria-label="Remove item"
                     >
@@ -423,6 +425,22 @@ function Cart() {
       )}
 
       <SiteFooter />
+
+      {confirmAction && <ConfirmDialog
+        eyebrow="CART UPDATE"
+        title={confirmAction.type === 'clear' ? 'Clear your cart?' : 'Remove this item?'}
+        message={confirmAction.type === 'clear' ? 'All items will be removed from your shopping cart.' : `${confirmAction.name || 'This product'} will be removed from your shopping cart.`}
+        confirmLabel={confirmAction.type === 'clear' ? 'Clear cart' : 'Remove item'}
+        cancelLabel="Keep items"
+        busy={actionLoading}
+        onCancel={() => setConfirmAction(null)}
+        onConfirm={() => {
+          const action = confirmAction
+          setConfirmAction(null)
+          if (action.type === 'clear') void clearCart()
+          else void removeItem(action.itemId)
+        }}
+      />}
 
     </div>
   )

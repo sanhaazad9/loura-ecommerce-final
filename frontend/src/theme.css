@@ -402,3 +402,78 @@ body,
 .home-category-link:hover {
   color: var(--loura-brown-dark) !important;
 }
+
+/* Use one visual theme for confirmation and form dialogs across the app. */
+:root {
+  --loura-dialog-overlay: rgb(35 30 24 / 48%);
+  --loura-dialog-surface: #fffdfa;
+  --loura-dialog-border: #e8e0d5;
+  --loura-dialog-text: #302c26;
+  --loura-dialog-muted: #777066;
+  --loura-dialog-danger: #a8493b;
+}
+
+.confirm-dialog-backdrop,
+.customer-order-action-overlay,
+.order-modal-overlay,
+.promo-overlay,
+.admin-modal-backdrop {
+  background: var(--loura-dialog-overlay) !important;
+  backdrop-filter: blur(3px);
+}
+
+.confirm-dialog,
+.customer-order-action-modal,
+.order-modal,
+.admin-customer-modal,
+.admin-catalog-modal,
+.promo-modal,
+.image-crop-modal {
+  border-color: var(--loura-dialog-border) !important;
+  background-color: var(--loura-dialog-surface) !important;
+  color: var(--loura-dialog-text);
+}
+
+.customer-order-action-modal h2,
+.order-modal-header h2,
+.admin-customer-modal h2,
+.admin-catalog-modal h2,
+.promo-modal > header h2 {
+  color: var(--loura-dialog-text);
+}
+
+.customer-order-action-modal > span,
+.customer-order-action-modal footer button[type='submit'],
+.order-modal-header p,
+.promo-modal > header span {
+  color: var(--loura-brown);
+}
+
+.customer-order-action-modal footer button[type='submit'] {
+  border-color: var(--loura-brown) !important;
+  background: var(--loura-brown) !important;
+  color: #fff !important;
+}
+
+.customer-order-action-modal footer button[type='submit']:hover:not(:disabled) {
+  border-color: var(--loura-brown-dark) !important;
+  background: var(--loura-brown-dark) !important;
+}
+
+.customer-order-action-modal label,
+.customer-order-action-modal > p,
+.confirm-dialog p {
+  color: var(--loura-dialog-muted);
+}
+
+.customer-order-action-modal textarea,
+.customer-order-action-modal select,
+.promo-modal input,
+.promo-modal select,
+.promo-modal textarea,
+.admin-catalog-modal input,
+.admin-catalog-modal select,
+.admin-catalog-modal textarea {
+  border-color: var(--loura-dialog-border);
+  color: var(--loura-dialog-text);
+}

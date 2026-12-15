@@ -5,11 +5,11 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  ShieldAlert,
 } from 'lucide-react'
 
 import './Admin.css'
 import AdminShell from './AdminShell'
+import ConfirmDialog from '../components/ConfirmDialog'
 import { adminApi } from './adminApi'
 
 const API = '/accounts'
@@ -410,77 +410,18 @@ export default function AdminCustomers() {
         </div>
       )}
 
-      {/* BLOCK / UNBLOCK CONFIRMATION */}
-      {statusChangeCustomer && (
-        <div
-          className="admin-modal-backdrop"
-          role="presentation"
-          onClick={event => {
-            if (
-              event.target === event.currentTarget &&
-              !statusChangeLoading
-            ) {
-              setStatusChangeCustomer(null)
-            }
-          }}
-        >
-
-          <section
-            className="admin-status-confirm"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="admin-status-confirm-title"
-            aria-describedby="admin-status-confirm-description"
-          >
-
-            <span className="admin-confirm-icon">
-              <ShieldAlert size={21} />
-            </span>
-
-            <h2 id="admin-status-confirm-title">
-              {statusChangeCustomer.status === 'Blocked'
-                ? 'Unblock customer?'
-                : 'Block customer?'}
-            </h2>
-
-            <p id="admin-status-confirm-description">
-              {statusChangeCustomer.status === 'Blocked'
-                ? `${statusChangeCustomer.name} will be able to sign in and use their account again.`
-                : `${statusChangeCustomer.name} will no longer be able to sign in to their account.`}
-            </p>
-
-            <div className="admin-confirm-actions">
-
-              <button
-                className="admin-confirm-cancel"
-                onClick={() => setStatusChangeCustomer(null)}
-                disabled={statusChangeLoading}
-              >
-                Cancel
-              </button>
-
-              <button
-                className={
-                  statusChangeCustomer.status === 'Blocked'
-                    ? 'admin-confirm-unblock'
-                    : 'admin-confirm-block'
-                }
-                onClick={confirmStatusChange}
-                disabled={statusChangeLoading}
-              >
-                {statusChangeLoading
-                  ? 'Updating…'
-                  : statusChangeCustomer.status === 'Blocked'
-                    ? 'Unblock customer'
-                    : 'Block customer'}
-              </button>
-
-            </div>
-
-          </section>
-
-        </div>
-      )}
+      {statusChangeCustomer && <ConfirmDialog
+        eyebrow="CUSTOMER ACCESS"
+        title={statusChangeCustomer.status === 'Blocked' ? 'Unblock customer?' : 'Block customer?'}
+        message={statusChangeCustomer.status === 'Blocked'
+          ? `${statusChangeCustomer.name} will be able to sign in and use their account again.`
+          : `${statusChangeCustomer.name} will no longer be able to sign in to their account.`}
+        confirmLabel={statusChangeLoading ? 'Updating…' : statusChangeCustomer.status === 'Blocked' ? 'Unblock customer' : 'Block customer'}
+        busy={statusChangeLoading}
+        tone={statusChangeCustomer.status === 'Blocked' ? 'neutral' : 'danger'}
+        onCancel={() => setStatusChangeCustomer(null)}
+        onConfirm={confirmStatusChange}
+      />}
 
     </AdminShell>
   )

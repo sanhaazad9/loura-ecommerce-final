@@ -4,6 +4,7 @@ import { Heart, ShoppingBag, Trash2 } from 'lucide-react'
 import Navbar from './components/Navbar'
 import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
+import ConfirmDialog from '../components/ConfirmDialog'
 import './Wishlist.css'
 
 const API = '/api'
@@ -17,6 +18,7 @@ function Wishlist() {
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
   const [actionLoading, setActionLoading] = useState(null)
+  const [removeTarget, setRemoveTarget] = useState(null)
 
   const headers = {
     'Content-Type': 'application/json',
@@ -244,7 +246,7 @@ function Wishlist() {
 
                     <button
                       className="wishlist-delete"
-                      onClick={() => removeItem(item.id)}
+                      onClick={() => setRemoveTarget({ id: item.id, name: product.name })}
                       disabled={actionLoading === item.id}
                       aria-label="Remove from wishlist"
                     >
@@ -302,6 +304,21 @@ function Wishlist() {
       )}
 
       <SiteFooter />
+
+      {removeTarget && <ConfirmDialog
+        eyebrow="WISHLIST UPDATE"
+        title="Remove this item?"
+        message={`${removeTarget.name || 'This product'} will be removed from your wishlist.`}
+        confirmLabel="Remove item"
+        cancelLabel="Keep item"
+        busy={actionLoading === removeTarget.id}
+        onCancel={() => setRemoveTarget(null)}
+        onConfirm={() => {
+          const itemId = removeTarget.id
+          setRemoveTarget(null)
+          void removeItem(itemId)
+        }}
+      />}
 
     </div>
   )

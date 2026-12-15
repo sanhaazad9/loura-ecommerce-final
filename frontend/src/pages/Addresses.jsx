@@ -12,6 +12,7 @@ import AccountSidebar from './components/AccountSidebar'
 import Navbar from './components/Navbar'
 import SiteFooter from './components/SiteFooter'
 import useProfile from '../hooks/useProfile'
+import ConfirmDialog from '../components/ConfirmDialog'
 
 import './CustomerAccount.css'
 
@@ -494,62 +495,15 @@ export default function Addresses() {
 
             )}
 
-            {/* DELETE CONFIRMATION MODAL */}
-            {deleteTarget && (
-
-              <div
-                className="address-modal-overlay"
-                onClick={() => !deleting && setDeleteTarget(null)}
-              >
-
-                <div
-                  className="address-delete-modal"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="delete-address-title"
-                  onClick={event => event.stopPropagation()}
-                >
-
-                  <div className="address-delete-icon">
-                    <Trash2 size={24} />
-                  </div>
-
-                  <h2 id="delete-address-title">
-                    Delete Address?
-                  </h2>
-
-                  <p>
-                    Are you sure you want to delete the address in{' '}
-                    <strong>{deleteTarget.city}</strong>?
-                    This action cannot be undone.
-                  </p>
-
-                  <div className="address-modal-actions">
-
-                    <button
-                      type="button"
-                      onClick={() => setDeleteTarget(null)}
-                      disabled={deleting}
-                    >
-                      Cancel
-                    </button>
-
-                    <button
-                      type="button"
-                      className="address-confirm-delete"
-                      onClick={() => remove(deleteTarget)}
-                      disabled={deleting}
-                    >
-                      {deleting ? 'Deleting...' : 'Yes, Delete'}
-                    </button>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            )}
+            {deleteTarget && <ConfirmDialog
+              eyebrow="ADDRESS BOOK"
+              title="Delete this address?"
+              message={`The address in ${deleteTarget.city} will be permanently removed.`}
+              confirmLabel={deleting ? 'Deleting…' : 'Delete address'}
+              busy={deleting}
+              onCancel={() => setDeleteTarget(null)}
+              onConfirm={() => remove(deleteTarget)}
+            />}
 
           </section>
 

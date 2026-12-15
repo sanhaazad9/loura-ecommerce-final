@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, MessageSquareText, Search, Star, Trash2 } from 'lucide-react'
 import AdminShell from './AdminShell'
+import AdminConfirmDialog from './AdminConfirmDialog'
 import { adminApi } from './adminApi'
 import './AdminReviews.css'
 
@@ -80,7 +81,7 @@ export default function AdminReviews() {
         </div>
       </section>
 
-      {deleting && <div className="admin-review-overlay" onClick={() => setDeleting(null)}><section className="admin-review-confirm" onClick={event => event.stopPropagation()}><h2>Delete this review?</h2><p>This will permanently remove the review from the product page and admin list.</p><footer><button type="button" className="review-unpublish-button" onClick={() => setDeleting(null)}>Cancel</button><button type="button" className="review-delete-confirm" onClick={deleteReview}>Delete review</button></footer></section></div>}
+      {deleting && <AdminConfirmDialog title="Delete this review?" message="This will permanently remove the review from the product page and admin list." confirmLabel="Delete review" onCancel={() => setDeleting(null)} onConfirm={deleteReview} />}
     </main>
   </AdminShell>
 }

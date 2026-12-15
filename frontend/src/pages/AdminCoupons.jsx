@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BadgePercent, CalendarDays, Check, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import AdminShell from './AdminShell'
+import AdminConfirmDialog from './AdminConfirmDialog'
 import { adminApi } from './adminApi'
 import './AdminPromotions.css'
 
@@ -115,7 +116,7 @@ export default function AdminCoupons() {
         </div>
         <footer><button type="button" className="promo-secondary" onClick={() => setShowForm(false)}>Cancel</button><button type="submit" className="promo-primary" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save changes' : 'Create coupon'}</button></footer>
       </form></div>}
-      {deleting && <div className="promo-overlay" onClick={() => setDeleting(null)}><section className="promo-confirm" onClick={event => event.stopPropagation()}><h2>Delete {deleting.code}?</h2><p>This coupon will be removed and can no longer be used.</p><footer><button className="promo-secondary" type="button" onClick={() => setDeleting(null)}>Keep coupon</button><button className="promo-danger" type="button" onClick={deleteCoupon}>Delete coupon</button></footer></section></div>}
+      {deleting && <AdminConfirmDialog title={`Delete ${deleting.code}?`} message="This coupon will be removed and can no longer be used." cancelLabel="Keep coupon" confirmLabel="Delete coupon" onCancel={() => setDeleting(null)} onConfirm={deleteCoupon} />}
     </main>
   </AdminShell>
 }

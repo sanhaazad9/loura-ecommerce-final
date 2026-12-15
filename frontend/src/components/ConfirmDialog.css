@@ -1,0 +1,46 @@
+.confirm-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(35 30 24 / 48%);
+  backdrop-filter: blur(3px);
+}
+
+.confirm-dialog {
+  width: min(430px, 100%);
+  padding: 27px;
+  border: 1px solid #e8e0d5;
+  border-radius: 10px;
+  background: #fffdfa;
+  box-shadow: 0 22px 70px rgb(33 24 15 / 22%);
+  animation: confirm-dialog-enter .16s ease-out;
+}
+
+.confirm-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+}
+
+.confirm-dialog-icon.danger { color: #a8493b; background: #fbefec; }
+.confirm-dialog-icon.neutral { color: #957748; background: #f4eee5; }
+.confirm-dialog-eyebrow { color: #a58a5c; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.confirm-dialog h2 { margin: 7px 0 9px; color: #302c26; font: 500 25px 'Playfair Display', Georgia, serif; }
+.confirm-dialog p { margin: 0; color: #777066; font-size: 13px; line-height: 1.65; }
+.confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 23px; }
+.confirm-dialog-actions button { min-height: 40px; padding: 0 15px; border: 1px solid #e3d9ca; border-radius: 5px; font: 600 12px Inter, sans-serif; cursor: pointer; }
+.confirm-dialog-cancel { background: #fff; color: #62594d; }
+.confirm-dialog-cancel:hover:not(:disabled) { background: #f8f4ed; }
+.confirm-dialog-submit { border-color: #a58a5c !important; background: #a58a5c; color: #fff; }
+.confirm-dialog-submit:hover:not(:disabled) { background: #8d7248; }
+.confirm-dialog-submit.danger { border-color: #a8493b !important; background: #a8493b; }
+.confirm-dialog-submit.danger:hover:not(:disabled) { background: #91392e; }
+.confirm-dialog-actions button:disabled { cursor: wait; opacity: .65; }
+@keyframes confirm-dialog-enter { from { opacity: 0; transform: translateY(5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 420px) { .confirm-dialog { padding: 22px 18px; } .confirm-dialog-actions { flex-direction: column-reverse; } }

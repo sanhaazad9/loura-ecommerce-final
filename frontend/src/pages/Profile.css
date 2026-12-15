@@ -202,6 +202,20 @@
   color: #603818;
 }
 
+.account-logout-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:rgba(35,30,24,.48); backdrop-filter:blur(3px); }
+.account-logout-dialog { width:min(420px,100%); padding:28px; border:1px solid #e8e0d5; border-radius:10px; background:#fffdfa; box-shadow:0 22px 70px #21180f38; text-align:center; animation:account-logout-enter .18s ease-out; }
+.account-logout-icon { display:grid; place-items:center; width:46px; height:46px; margin:0 auto 14px; border-radius:50%; background:#f4eee5; color:#957748; }
+.account-logout-dialog h2 { margin:0; color:#302c26; font:500 25px 'Playfair Display',Georgia,serif; }
+.account-logout-dialog p { margin:9px 0 22px; color:#777066; font-size:12px; line-height:1.6; }
+.account-logout-actions { display:flex; justify-content:center; gap:10px; }
+.account-logout-actions button { min-height:40px; padding:0 15px; border:1px solid #e3d9ca; border-radius:5px; font:600 11px Inter,sans-serif; cursor:pointer; }
+.account-logout-cancel { background:#fff; color:#62594d; }
+.account-logout-cancel:hover { background:#f8f4ed; }
+.account-logout-confirm { border-color:#a58a5c !important; background:#a58a5c !important; color:#fff !important; }
+.account-logout-confirm:hover { background:#8d7248 !important; }
+@keyframes account-logout-enter { from { opacity:0; transform:translateY(6px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media(max-width:420px) { .account-logout-dialog { padding:23px 18px; } .account-logout-actions { flex-direction:column-reverse; } }
+
 /* SIDEBAR HELP */
 
 .profile-help-card {
