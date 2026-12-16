@@ -14,7 +14,7 @@ Loura is a full-stack jewellery e-commerce web application that allows customers
 - Python
 - Django
 - Django REST Framework
-- SQLite
+- PostgreSQL
 
 ## Features
 
